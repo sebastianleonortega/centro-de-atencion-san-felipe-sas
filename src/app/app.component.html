@@ -1,0 +1,336 @@
+<div class="navbar">
+  <nav class="nav-container">
+    <a href="#inicio" class="logo">
+      <img
+        src="assets/images/logo-primary.png"
+        alt="CASFE - Centro de Atención San Felipe"
+      />
+      <div class="logo-text">
+        <span class="title">CASFE</span>
+        <span class="subtitle">Centro de Atención San Felipe</span>
+      </div>
+    </a>
+    <!-- DESKTOP NAV -->
+    <div class="desktop-nav">
+      <a *ngFor="let link of navLinks"
+        [href]="link.href"
+        class="nav-link">
+        {{ link.label }}
+      </a>
+      <a (click)="sendMsj()" class="cta">
+        Contáctenos
+      </a>
+    </div>
+
+    <!-- MOBILE BUTTON -->
+    <button class="menu-btn"
+      (click)="toggleMenu()"
+      [attr.aria-label]="isOpen ? 'Cerrar menú' : 'Abrir menú'">
+      <i [class]="isOpen ? 'icon-close' : 'icon-menu'"></i>
+    </button>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" *ngIf="isOpen">
+    <div class="mobile-container">
+      <a
+        *ngFor="let link of navLinks"
+        [href]="link.href"
+        (click)="closeMenu()"
+        class="mobile-link"
+      >
+        {{ link.label }}
+      </a>
+
+      <a
+        href="#contacto"
+        (click)="closeMenu()"
+        class="mobile-cta"
+      >
+        Contáctenos
+      </a>
+
+    </div>
+  </div>
+
+</div>
+
+<section id="inicio" class="hero">
+
+
+  <div class="bg">
+    <img src="assets/images/hero-healthcare.jpg" alt="" />
+    <div class="overlay"></div>
+  </div>
+
+  <div class="container">
+    <div class="content">
+      <div class="badge">
+        <span class="dot"></span>
+        <span class="badge-text">Cuidamos tu bienestar integral</span>
+      </div>
+      <h1 class="title">
+        <span>Centro de Atención</span>
+        <span class="accent">San Felipe SAS</span>
+      </h1>
+      <p class="description">
+        Brindamos servicios integrales de salud mental y bienestar con un equipo
+        multidisciplinario comprometido con tu recuperación y calidad de vida.
+      </p>
+      <div class="buttons">
+        <a href="#servicios" class="btn primary">
+          Nuestros Servicios
+        </a>
+        <a (click)="sendMsj()" class="btn secondary">
+          Agendar Cita
+        </a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="icon green">
+            <i class="icon-heart"></i>
+          </div>
+          <div>
+            <p class="value">8+</p>
+            <p class="label">Servicios especializados</p>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="icon blue">
+            <i class="icon-users"></i>
+          </div>
+          <div>
+            <p class="value">100%</p>
+            <p class="label">Equipo profesional</p>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="icon orange">
+            <i class="icon-shield"></i>
+          </div>
+          <div>
+            <p class="value">24/7</p>
+            <p class="label">Atención comprometida</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<section id="servicios" class="services">
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <p class="eyebrow">Lo que ofrecemos</p>
+
+      <h2 class="title">
+        Nuestros Servicios
+      </h2>
+
+      <p class="subtitle">
+        Contamos con un equipo multidisciplinario para brindar atención integral
+        en salud mental y bienestar.
+      </p>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid">
+
+      <article
+        class="card"
+        *ngFor="let s of services"
+      >
+
+        <!-- ICON -->
+        <div
+          class="icon-box"
+          [style.backgroundColor]="s.color + '26'"
+        >
+          <i
+            [class]="s.icon"
+            [style.color]="s.color"
+          ></i>
+        </div>
+
+        <!-- CONTENT -->
+        <h3 class="card-title">{{ s.title }}</h3>
+
+        <p class="card-subtitle">
+          {{ s.subtitle }}
+        </p>
+
+        <p class="card-description">
+          {{ s.description }}
+        </p>
+
+        <!-- BOTTOM LINE -->
+        <div
+          class="accent-line"
+          [style.backgroundColor]="s.color"
+        ></div>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="nosotros" class="about">
+  <div class="about__container">
+
+    <!-- Header -->
+    <div class="about__header">
+      <p class="about__pretitle">Conózcanos</p>
+      <h2 class="about__title">Quiénes Somos</h2>
+    </div>
+
+    <!-- Content -->
+    <div class="about__content">
+
+      <!-- Imagen -->
+      <div class="about__image">
+        <img
+          src="assets/images/about-team.jpg"
+          alt="Equipo profesional de CASFE"
+        />
+      </div>
+
+      <!-- Texto + Misión + Visión -->
+      <div class="about__info">
+
+        <div class="about__description">
+          El <strong>Centro de Atención San Felipe SAS (CASFE)</strong> es
+          una institución dedicada a brindar servicios integrales de salud mental
+          y bienestar. Nuestro compromiso es ofrecer atención de calidad con
+          calidez humana, apoyados en un equipo multidisciplinario altamente
+          capacitado.
+        </div>
+
+        <!-- Misión -->
+        <div class="about-card">
+          <div class="about-card__header">
+            <div class="about-card__icon about-card__icon--primary">
+              <i class="icon-target"></i>
+            </div>
+            <h3 class="about-card__title">Misión</h3>
+          </div>
+
+          <p class="about-card__text">
+            Brindar servicios de salud integral con un enfoque humanizado,
+            promoviendo la recuperación y el bienestar de nuestros pacientes a
+            través de la atención multidisciplinaria especializada, la innovación
+            y el compromiso ético con la comunidad.
+          </p>
+        </div>
+
+        <!-- Visión -->
+        <div class="about-card">
+          <div class="about-card__header">
+            <div class="about-card__icon about-card__icon--success">
+              <i class="icon-eye"></i>
+            </div>
+            <h3 class="about-card__title">Visión</h3>
+          </div>
+
+          <p class="about-card__text">
+            Ser reconocidos como un centro de referencia en salud mental y
+            bienestar integral, destacando por la excelencia en la calidad de
+            nuestros servicios, el compromiso con la investigación y la
+            internacionalización de nuestros estándares de atención.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__container">
+
+    <div class="footer__grid">
+
+      <!-- Brand -->
+      <div class="footer__brand">
+
+        <div class="footer__brand-header">
+          <img
+            src="assets/images/logo-primary.png"
+            alt="CASFE"
+            class="footer__logo"
+          />
+
+          <div>
+            <p class="footer__brand-name">CASFE</p>
+            <p class="footer__brand-sub">Centro de Atención San Felipe</p>
+          </div>
+        </div>
+
+        <p class="footer__description">
+          Brindamos servicios integrales de salud mental y bienestar con un
+          equipo multidisciplinario comprometido.
+        </p>
+
+        <div class="footer__contact">
+          <i class="icon-mail"></i>
+          <a href="mailto:felipe@gmail.com">{{ email }}</a>
+        </div>
+
+      </div>
+
+      <!-- Enlaces rápidos -->
+      <div class="footer__links">
+        <h4>Enlaces Rápidos</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Servicios -->
+      <div class="footer__services">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Psiquiatría</a></li>
+          <li><a href="#servicios">Medicina General</a></li>
+          <li><a href="#servicios">Psicología</a></li>
+          <li><a href="#servicios">Terapia Ocupacional</a></li>
+          <li><a href="#servicios">Nutrición</a></li>
+          <li><a href="#servicios">Enfermería</a></li>
+          <li><a href="#servicios">Farmacia</a></li>
+          <li><a href="#servicios">Internacionalización</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer__bottom">
+
+      <p>
+        {{ currentYear }} Centro de Atención San Felipe SAS.
+        Todos los derechos reservados.
+      </p>
+
+      <p class="footer__made">
+        Hecho con
+        <i class="icon-heart"></i>
+        para su bienestar
+      </p>
+
+    </div>
+
+  </div>
+</footer>
