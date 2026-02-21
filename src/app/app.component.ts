@@ -56,7 +56,7 @@ export class AppComponent {
       color: '#f7941d'
     },
     {
-      icon: 'icon-apple',
+      icon: '',
       title: 'Nutrición',
       subtitle: 'Consulta externa',
       description:
